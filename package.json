@@ -1,0 +1,28 @@
+{
+  "name": "job-search",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "hiringCafe": "ts-node --project tsconfig.json src/hiring-cafe.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.20.0",
+    "dayjs": "^1.11.23",
+    "ts-node": "^10.9.2",
+    "tslib": "^2.8.1",
+    "typescript": "~5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "prettier": "^3.9.10"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "types": "node"
+}
