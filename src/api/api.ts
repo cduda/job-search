@@ -1,12 +1,12 @@
-import axios, { AxiosInstance } from "axios";
+import axios, { AxiosInstance } from 'axios';
 
-import { CONFIG } from "./config";
+import { CONFIG } from './config';
 
 const client: AxiosInstance = axios.create({
-  baseURL: CONFIG.HIRING_CAFE_HOST,
-  headers: {
-    "Content-Type": "application/json; charset=utf-8",
-  },
+	baseURL: CONFIG.HIRING_CAFE_HOST,
+	headers: {
+		'Content-Type': 'application/json; charset=utf-8',
+	},
 });
 
 export const apiClient = client;

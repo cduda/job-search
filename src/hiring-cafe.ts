@@ -20,6 +20,7 @@ async function run(): Promise<void> {
 		console.log('==============================================');
 		console.log('=========== Reprocessing last feed ===========');
 		console.log('==============================================');
+		// console.log(JSON.parse(process.env.HC_SAVED_SEARCHES ?? ''));
 	} else {
 		console.log('==============================================');
 	}
