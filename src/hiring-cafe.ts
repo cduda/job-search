@@ -7,6 +7,8 @@ const DATE_SUFFIX = new Date().toISOString().split('T')[0];
 const REPROCESS_LAST_FEED = false;
 const PROCESS_TEST_FEEDS = false;
 
+const DEBUG_JOB_ID = '';
+
 async function run(): Promise<void> {
 	const feedResults: Hit[] = [];
 
@@ -20,7 +22,6 @@ async function run(): Promise<void> {
 		console.log('==============================================');
 		console.log('=========== Reprocessing last feed ===========');
 		console.log('==============================================');
-		// console.log(JSON.parse(process.env.HC_SAVED_SEARCHES ?? ''));
 	} else {
 		console.log('==============================================');
 	}
@@ -41,9 +42,6 @@ async function run(): Promise<void> {
 
 		if (currentFeedData) {
 			feedResults.push(...currentFeedData.feed.results.hits);
-			// currentFeedData.feed.results.hits.forEach((hit: Hit) =>
-			//   feedResults.add(hit),
-			// );
 		}
 	}
 
@@ -54,20 +52,16 @@ async function run(): Promise<void> {
 	const uniqueJobs = feedResults.filter((job) => {
 		if (seen.has(job.id)) {
 			duplicatJobs.push(job);
-			// if (job.id === 'paradox___highmarkhealth___PDX_HH_7037FF9A-434C-434A-93F9-2E0B4F8D9B85_24238822') {
-			// 	console.log(`Duplicate job found: ${job.job_information.title}\n-- ${debugJob?.id}\n-- ${job.id}`);
-			// }
 			return false;
 		}
 		seen.add(job.id);
-		if (!debugJob && job.id === 'paradox___highmarkhealth___PDX_HH_7037FF9A-434C-434A-93F9-2E0B4F8D9B85_24238822') {
+		if (!debugJob && job.id === DEBUG_JOB_ID) {
 			debugJob = job;
 		}
 		return true;
 	});
-	// console.log(seen);
+
 	console.log(`\nDuplicate job entries found: ${duplicatJobs.length}`);
-	// console.log(`${duplicatJobs.map((job) => job.id).join('\n')}`);
 
 	const output: HiringCafeFormattedOutput = {
 		exportedAt: new Date(),
@@ -88,7 +82,6 @@ function formatJobHit(j: Hit): Job {
 		id: j.id,
 		job_incarnation: j.job_incarnation,
 		company: job_data.company_name,
-		// title: job_data.core_job_title,
 		title: j.job_information.job_title_raw,
 		location: job_data.formatted_workplace_location,
 		workplaceStates: job_data.workplace_states ? job_data.workplace_states : [],
