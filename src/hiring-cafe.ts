@@ -112,24 +112,27 @@ async function getSavedSearchResults(feed: string): Promise<SaveSearchResponse |
 		fs.renameSync(FEED_FILE, archivedFile);
 	}
 
-	// grab the feed data from the API call
-	const savedSearchData = await hiringCafeApiClient.get<SaveSearchResponse>(
-		`${HIRING_CAFE_SAVED_SEARCH_PATH}?feed=${feed}`,
-	);
+	try {
+		// grab the feed data from the API call
+		const url = `${HIRING_CAFE_SAVED_SEARCH_PATH}?feed=${feed}`;
+		const savedSearchData = await hiringCafeApiClient.get<SaveSearchResponse>(url);
 
-	if (!savedSearchData) {
-		console.log(`${CONSOLE_PREFIX}No saved search data found for feed: ${feed}`);
+		if (!savedSearchData) {
+			console.log(`${CONSOLE_PREFIX}No saved search data found for feed: ${feed}`);
+			return undefined;
+		}
+
+		const myData = savedSearchData.data;
+
+		// write the feed data to the feed file  // write the feed data to the feed file
+		fs.writeFileSync(FEED_FILE, JSON.stringify(myData, null, 2));
+
+		// return the feed data as parsed JSON object;
+		return myData;
+	} catch (error) {
+		console.error(`${CONSOLE_PREFIX}Error fetching saved search results for feed: ${feed}`, error);
 		return undefined;
 	}
-
-	const myData = savedSearchData.data;
-	// console.log(JSON.stringify(myData).substring(0, 100));
-
-	// write the feed data to the feed file  // write the feed data to the feed file
-	fs.writeFileSync(FEED_FILE, JSON.stringify(myData, null, 2));
-
-	// return the feed data as parsed JSON object;
-	return myData;
 }
 
 async function getSavedSearchFileContents(feed: string): Promise<SaveSearchResponse | undefined> {
